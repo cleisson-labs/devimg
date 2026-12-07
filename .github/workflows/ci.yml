@@ -48,13 +48,13 @@ jobs:
     uses: $/.github/workflows/release-build.yml
 
   security:
-    uses: cleisson-labs/.github/.github/workflows/security.yml@03f53ed9e71b2741c683c448a538f7a7b8aa1786 # v1.0.0
+    uses: cleisson-labs/.github/.github/workflows/security.yml@60b15e5b04ddffadb717dc4903287ac55637d5cc # v1.0.1
 
   docs:
-    uses: cleisson-labs/.github/.github/workflows/docs.yml@03f53ed9e71b2741c683c448a538f7a7b8aa1786 # v1.0.0
+    uses: cleisson-labs/.github/.github/workflows/docs.yml@60b15e5b04ddffadb717dc4903287ac55637d5cc # v1.0.1
 
   reporting:
-    uses: cleisson-labs/.github/.github/workflows/python.yml@03f53ed9e71b2741c683c448a538f7a7b8aa1786 # v1.0.0
+    uses: cleisson-labs/.github/.github/workflows/python.yml@60b15e5b04ddffadb717dc4903287ac55637d5cc # v1.0.1
     with:
       working-directory: scripts
       tests-directory: .
@@ -69,7 +69,7 @@ jobs:
       legacy-category: .github/workflows/codeql.yml:analyze
 
   audit:
-    uses: cleisson-labs/.github/.github/workflows/rust-audit.yml@03f53ed9e71b2741c683c448a538f7a7b8aa1786 # v1.0.0
+    uses: cleisson-labs/.github/.github/workflows/rust-audit.yml@60b15e5b04ddffadb717dc4903287ac55637d5cc # v1.0.1
 
   rust-security:
     name: Cargo audit
@@ -79,14 +79,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
           tool: cargo-audit@0.22.1
           fallback: none
       - run: cargo audit
 
   workspace:
-    uses: cleisson-labs/.github/.github/workflows/rust.yml@03f53ed9e71b2741c683c448a538f7a7b8aa1786 # v1.0.0
+    uses: cleisson-labs/.github/.github/workflows/rust.yml@60b15e5b04ddffadb717dc4903287ac55637d5cc # v1.0.1
     with:
       msrv: '1.88.0'
       release-build: false
@@ -272,7 +272,7 @@ jobs:
           shared-key: coverage
           cache-bin: false
           save-if: ${{ github.ref == 'refs/heads/main' }}
-      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
           tool: cargo-llvm-cov@0.9.2
           fallback: none
